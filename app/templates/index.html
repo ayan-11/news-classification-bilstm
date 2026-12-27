@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>News Classification System</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <header>
+            <h1>News Classification System</h1>
+            <p>AI-powered news article classification using BiLSTM</p>
+        </header>
+
+        <main class="main-card">
+
+            <h2>Classify Your News Article</h2>
+
+            <p class="description">
+                Enter a news article below to identify its category.
+            </p>
+
+            <textarea
+                id="article"
+                placeholder="Paste your news article here..."
+                rows="8"
+            ></textarea>
+
+            <div class="input-footer">
+                <span id="char-count">0 characters</span>
+                <button id="clear-btn" type="button">Clear</button>
+            </div>
+
+            <button id="predict-btn" type="button">
+                Classify Article
+            </button>
+
+            <div id="loading" class="hidden">
+                Classifying article...
+            </div>
+
+            <div id="error-message" class="error hidden"></div>
+
+            <section id="result-section" class="hidden">
+
+                <h2>Classification Result</h2>
+
+                <div class="prediction-card">
+
+                    <p>Predicted Category</p>
+
+                    <h3 id="predicted-category"></h3>
+
+                    <p>
+                        Confidence:
+                        <strong id="confidence"></strong>
+                    </p>
+
+                </div>
+
+                <h3>Category Probabilities</h3>
+
+                <div id="probability-container"></div>
+
+            </section>
+
+        </main>
+
+        <footer>
+            <p>Powered by PyTorch, BiLSTM and Flask</p>
+        </footer>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>
